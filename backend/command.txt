@@ -1,0 +1,4 @@
+ celery -A dock_tasks worker --loglevel=INFO --pool=solo
+
+step1: npm run dev -- --host
+step2: ngrok http 5173(in cmd)

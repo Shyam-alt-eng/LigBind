@@ -1,0 +1,25 @@
+MODEL 1
+REMARK VINA RESULT:    -2.449      0.000      0.000
+REMARK INTER + INTRA:          -2.521
+REMARK INTER:                  -2.521
+REMARK INTRA:                   0.000
+REMARK UNBOUND:                 0.000
+REMARK  Name = C:\Users\shyam\OneDrive\Desktop\authml\backend\results\ligand_1764617650042.pdb
+REMARK  2 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C1_1  and  N1_2
+REMARK    2  A    between atoms: N1_2  and  N2_3
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C1  UNL     1       5.888   4.102   5.295  0.00  0.00    +0.000 C 
+ATOM      2  N1  UNL     1       5.006   5.253   5.463  0.00  0.00    +0.000 NA
+ATOM      3  H4  UNL     1       4.034   4.958   5.338  0.00  0.00    +0.000 HD
+ENDROOT
+BRANCH   2   4
+ATOM      4  N2  UNL     1       5.252   5.848   6.750  0.00  0.00    +0.000 NA
+ATOM      5  H5  UNL     1       5.653   6.787   6.681  0.00  0.00    +0.000 HD
+ATOM      6  H6  UNL     1       5.915   5.289   7.293  0.00  0.00    +0.000 HD
+ENDBRANCH   2   4
+TORSDOF 1
+ENDMDL

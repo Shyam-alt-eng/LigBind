@@ -1,0 +1,18 @@
+REMARK  Name = C:\Users\shyam\OneDrive\Desktop\authml\backend\results\ligand_1764949443592.pdb
+REMARK  2 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C1_1  and  N1_2
+REMARK    2  A    between atoms: N1_2  and  N2_3
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C1  UNL     1       0.947  -0.186   0.092  0.00  0.00    +0.000 C 
+ATOM      2  N1  UNL     1      -0.127   0.716  -0.316  0.00  0.00    +0.000 NA
+ATOM      3  H4  UNL     1      -0.050   1.597   0.202  0.00  0.00    +0.000 HD
+ENDROOT
+BRANCH   2   4
+ATOM      4  N2  UNL     1      -1.410   0.095  -0.111  0.00  0.00    +0.000 NA
+ATOM      5  H5  UNL     1      -1.571  -0.658  -0.785  0.00  0.00    +0.000 HD
+ATOM      6  H6  UNL     1      -1.515  -0.316   0.820  0.00  0.00    +0.000 HD
+ENDBRANCH   2   4
+TORSDOF 1
