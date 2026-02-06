@@ -1,29 +1,63 @@
+# ----------------------
+# Python Cache
+# ----------------------
+__pycache__/
+*.pyc
+*.pyo
+
+# ----------------------
+# Virtual Environment
+# ----------------------
+backend/venv/
+
+# ----------------------
+# Environment Variables
+# ----------------------
+backend/.env
+.env
+*.env
+
+# ----------------------
+# Generated / Output Data
+# ----------------------
+backend/docked_outputs/
+backend/generated_ligands/
+backend/ligands/
+backend/receptor/
+backend/results/
+backend/_pycache_/
+backend/command.txt
+# ----------------------
+# ML Models
+# ----------------------
+backend/*.pkl
+
+# ----------------------
+# Temporary Files
+# ----------------------
+backend/command.txt
+*.log
+
+# Frontend (Node / React)
+# ======================
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+
+# ======================
 # Logs
-logs
+# ======================
 *.log
 npm-debug.log*
-yarn-debug.log*
 yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+yarn-error.log*
 
-node_modules
-dist
-dist-ssr
-*.local
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
+# ======================
+# OS / Editor
+# ======================
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+.vscode/
+.idea/
 
-frontend/node_modules/
-backend/venv
-backend/.env
-backend/__pycache__/
+smiles_big_data.csv

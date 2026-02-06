@@ -6,7 +6,7 @@ python-dotenv
 PyJWT
 werkzeug
 rdkit
-joblib.
+joblib
 scikit-learn
 numpy
 celery
