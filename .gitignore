@@ -31,6 +31,7 @@ backend/command.txt
 # ML Models
 # ----------------------
 backend/*.pkl
+*.pkl
 
 # ----------------------
 # Temporary Files
