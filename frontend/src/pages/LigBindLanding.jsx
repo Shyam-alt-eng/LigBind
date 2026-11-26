@@ -1,9 +1,10 @@
 import React from 'react';
 import { Box, Button, Card, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
+import { localDevAuthBypass } from '../authMode';
 
 // ✅ Navbar Updated (Login/Signup moved to RIGHT)
-const Navbar = ({ onLoginClick, onSignupClick }) => (
+const Navbar = ({ onLoginClick, onSignupClick, authDisabled }) => (
   <Box
     sx={{
       display: 'flex',
@@ -31,7 +32,7 @@ const Navbar = ({ onLoginClick, onSignupClick }) => (
 
     {/* RIGHT: LOGIN + SIGNUP */}
     <Box sx={{ display: 'flex', gap: 2 }}>
-      <Button
+      {!authDisabled && <Button
         variant="outlined"
         color="inherit"
         onClick={onLoginClick}
@@ -46,8 +47,7 @@ const Navbar = ({ onLoginClick, onSignupClick }) => (
         }}
       >
         Login
-      </Button>
-
+      </Button>}
       <Button
         variant="contained"
         onClick={onSignupClick}
@@ -65,7 +65,7 @@ const Navbar = ({ onLoginClick, onSignupClick }) => (
           },
         }}
       >
-        Signup
+        {authDisabled ? 'Open App' : 'Signup'}
       </Button>
     </Box>
   </Box>
@@ -75,7 +75,7 @@ const LigBindLanding = () => {
   const navigate = useNavigate();
 
   const handleLoginClick = () => navigate('/login');
-  const handleSignupClick = () => navigate('/signup');
+  const handleSignupClick = () => navigate(localDevAuthBypass ? '/predict' : '/signup');
 
   const diseases = [
     { title: 'Blood Clotting', description: 'Stop dangerous blood clots', details: 'Find medications that thin your blood safely.', image: '/blood-clot.png' },
@@ -107,7 +107,11 @@ const LigBindLanding = () => {
 
       {/* Main Content */}
       <Box sx={{ position: 'relative', zIndex: 1 }}>
-        <Navbar onLoginClick={handleLoginClick} onSignupClick={handleSignupClick} />
+        <Navbar
+          onLoginClick={handleLoginClick}
+          onSignupClick={handleSignupClick}
+          authDisabled={localDevAuthBypass}
+        />
 
         {/* Hero Section */}
         <Box sx={{ textAlign: 'center', py: 12, px: 2 }}>

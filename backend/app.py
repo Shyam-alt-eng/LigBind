@@ -25,6 +25,8 @@ load_dotenv()
 app = Flask(__name__)
 CORS(app)
 
+LOCAL_DEV_AUTH_BYPASS = os.getenv("LOCAL_DEV_AUTH_BYPASS", "").strip().lower() == "true"
+
 # ===============================
 # JWT & Redis Configuration
 # ===============================
@@ -72,6 +74,10 @@ def verify_jwt_token(token):
 
 def token_required(f):
     def decorated(*args, **kwargs):
+        if LOCAL_DEV_AUTH_BYPASS and request.remote_addr in {"127.0.0.1", "::1"}:
+            request.current_user = {"email": "local-dev@localhost", "name": "Local developer"}
+            return f(*args, **kwargs)
+
         token = None
         if "Authorization" in request.headers:
             bearer = request.headers["Authorization"]
@@ -96,6 +102,9 @@ def token_required(f):
 # ===============================
 @app.route("/signup", methods=["POST"])
 def signup():
+    if LOCAL_DEV_AUTH_BYPASS:
+        return jsonify({"error": "Signup is disabled in local development mode"}), 404
+
     data = request.json
     name = data.get("name")
     email = data.get("email")
@@ -119,6 +128,9 @@ def signup():
 
 @app.route("/verify-otp", methods=["POST"])
 def verify_otp():
+    if LOCAL_DEV_AUTH_BYPASS:
+        return jsonify({"error": "OTP verification is disabled in local development mode"}), 404
+
     data = request.json
     email = data.get("email")
     otp = data.get("otp")
@@ -144,6 +156,9 @@ def verify_otp():
 
 @app.route("/login", methods=["POST"])
 def login():
+    if LOCAL_DEV_AUTH_BYPASS:
+        return jsonify({"error": "Login is disabled in local development mode"}), 404
+
     data = request.json
     email = data.get("email")
     password = data.get("password")

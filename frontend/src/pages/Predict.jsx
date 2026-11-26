@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { localDevAuthBypass } from "../authMode";
 import {
   Box,
   Paper,
@@ -87,8 +88,8 @@ const Predict = () => {
 
   useEffect(() => {
     const token = localStorage.getItem("token");
-    if (!token) navigate("/login");
-  }, []);
+    if (!localDevAuthBypass && !token) navigate("/login");
+  }, [navigate]);
 
   const handleLogout = () => {
     localStorage.removeItem("token");
@@ -103,7 +104,7 @@ const Predict = () => {
     }
 
     const token = localStorage.getItem("token");
-    if (!token) {
+    if (!localDevAuthBypass && !token) {
       setError("Authentication token missing. Please login again.");
       return;
     }
@@ -116,7 +117,7 @@ const Predict = () => {
         "http://127.0.0.1:5000/predict_logp",
         { smiles: smiles.trim() },
         {
-          headers: { Authorization: `Bearer ${token}` },
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
         }
       );
 
@@ -141,7 +142,7 @@ const Predict = () => {
     }
 
     const token = localStorage.getItem("token");
-    if (!token) {
+    if (!localDevAuthBypass && !token) {
       setError("Authentication token missing. Please login again.");
       return;
     }
@@ -154,7 +155,7 @@ const Predict = () => {
         "http://127.0.0.1:5000/predict_pic50",
         { smiles: smiles.trim() },
         {
-          headers: { Authorization: `Bearer ${token}` },
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
         }
       );
 
@@ -189,7 +190,10 @@ const Predict = () => {
 
       {/* Main Content */}
       <Box sx={{ position: "relative", zIndex: 1 }}>
-        <Navbar onBack={() => navigate("/home")} onLogout={handleLogout} />
+        <Navbar
+          onBack={() => navigate(localDevAuthBypass ? "/" : "/home")}
+          onLogout={handleLogout}
+        />
 
         <Box
           sx={{
